@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #ff3366; /* Vibrant pink background from your screenshot */
+    transition: background 0.3s;
+}
+
+/* Dark Mode Background */
+body.dark {
+    background: #1a1a1a;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* Toggle Switch Styling */
+.theme-toggle {
+    margin-bottom: 15px;
+    margin-right: 10px;
+}
+
+#theme-switch {
+    display: none;
+}
+
+.theme-toggle label {
+    width: 45px;
+    height: 22px;
+    background: #fff;
+    display: block;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid rgba(0,0,0,0.1);
+}
+
+.theme-toggle label::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: #ff3366;
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+#theme-switch:checked + label::after {
+    left: 23px;
+}
+
+/* Calculator Card */
+.calculator {
+    width: 330px;
+    background: #ffffff;
+    border-radius: 35px;
+    padding: 35px 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.dark .calculator {
+    background: #2d2d2d;
+    color: #fff;
+}
+
+/* Display */
+.display {
+    text-align: right;
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding: 0 10px;
+    color: #000;
+    overflow: hidden;
+}
+
+.dark .display {
+    color: #fff;
+}
+
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #f1f3f4; /* Light gray for numbers */
+    color: #000;
+    transition: 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.92);
+}
+
+/* Color Overrides from Screenshot */
+.pink {
+    background: #ff007f;
+    color: #fff;
+}
+
+.pink-del {
+    background: #ff007f;
+    color: #fff;
+    font-size: 16px;
+}
+
+.light {
+    background: #fff; /* White-ish buttons in top row */
+    border: 1px solid #eee;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.equal-large {
+    grid-column: span 2;
+    background: #ff5e62; /* Coral/Orange-Pink at bottom */
+    color: #fff;
+    font-size: 28px;
+}
+
+/* Dark Mode Button Tweaks */
+.dark .btn {
+    background: #444;
+    color: #fff;
+}
+.dark .pink, .dark .pink-del {
+    background: #ff007f;
+}
